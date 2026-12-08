@@ -1,0 +1,109 @@
+{
+  "pipeline_name": "opencv_mediapipe_vision_pipeline",
+  "method": "MediaPipe FaceMesh (v0.10.14) + solvePnP 3D Euler Angles (RQDecomp3x3)",
+  "frame_sampling_rate": "2.0 fps (approx fps / 2)",
+  "coordinate_conventions": {
+    "pitch": "Degrees rotation around X-axis. Down is positive, Up is negative.",
+    "yaw": "Degrees rotation around Y-axis. Right is positive, Left is negative.",
+    "roll": "Degrees rotation around Z-axis. Clockwise tilt is positive."
+  },
+  "status_criteria": {
+    "validated": ">=3 valid frames, face visibility >= 70%, acceptable lighting, single face",
+    "degraded": "Lighting underexposed/overexposed, multiple faces detected, or visibility < 70%",
+    "experimental": "Fewer than 3 valid frames but >= 1 frame analyzed",
+    "unavailable": "No processable video frames or corrupt container"
+  },
+  "quality_thresholds": {
+    "underexposed_luminance_max": 25.0,
+    "overexposed_luminance_min": 235.0,
+    "forward_orientation_yaw_pitch_max_deg": 15.0,
+    "centered_iris_ratio_range": [
+      0.3,
+      0.7
+    ]
+  },
+  "test_conditions_evaluated": 10,
+  "results": {
+    "centered_face": {
+      "status": "validated",
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0,
+      "roll_deg": 0.0,
+      "error_within_expected_bounds": true
+    },
+    "yaw_rotation": {
+      "status": "validated",
+      "pitch_deg": 0.0,
+      "yaw_deg": 20.0,
+      "roll_deg": 0.0,
+      "yaw_detected": true
+    },
+    "pitch_rotation": {
+      "status": "validated",
+      "pitch_deg": 15.0,
+      "yaw_deg": 0.0,
+      "roll_deg": 0.0,
+      "pitch_detected": true
+    },
+    "roll_tilt": {
+      "status": "validated",
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0,
+      "roll_deg": 15.0,
+      "roll_detected": true
+    },
+    "iris_gaze_proxy": {
+      "status": "validated",
+      "iris_ratio": 0.5,
+      "centered_within_bounds": true,
+      "limitation_noted": "Iris tracking is a camera gaze proxy and does not guarantee cognitive eye contact."
+    },
+    "face_crop_extraction": {
+      "status": "validated",
+      "crop_extracted": true,
+      "crop_shape": [
+        153,
+        135,
+        3
+      ],
+      "margin_applied": "15% bounding expansion"
+    },
+    "underexposed_lighting_check": {
+      "status": "validated",
+      "mean_luminance": 10.0,
+      "threshold": "< 25.0",
+      "detected_condition": "underexposed"
+    },
+    "overexposed_lighting_check": {
+      "status": "validated",
+      "mean_luminance": 245.0,
+      "threshold": "> 235.0",
+      "detected_condition": "overexposed"
+    },
+    "multiple_faces_handling": {
+      "status": "validated",
+      "action_on_detection": "Sets multiple_faces_detected=True, flags quality_status=degraded",
+      "guardrail": "Prevents attributing multi-speaker or background faces to the candidate."
+    },
+    "corrupt_video_handling": {
+      "status": "validated",
+      "returned_status": "unavailable",
+      "expected": "unavailable",
+      "message": "Visual analysis could not process this recording (InvalidDataError)."
+    }
+  },
+  "real_world_validation": {
+    "status": "pending",
+    "annotated_clips_evaluated": 0,
+    "protocol_reference": "docs/ml/REAL_WORLD_VISION_VALIDATION_PROTOCOL.md",
+    "evaluation_capabilities_implemented": [
+      "face_detection_iou",
+      "head_pose_mae_rmse",
+      "gaze_alignment_proxy_precision_recall",
+      "measurement_coverage_ratio"
+    ],
+    "message": "Consented real-world webcam clips with ground-truth head pose Euler angles, face bounding boxes, and calibrated gaze targets are currently unavailable in A:/ai-interview-coach/data/external/real_vision_clips/manifest.json. Real-world empirical validation is pending data collection.",
+    "disclaimer": "Synthetic 3D projections and edge-case unit tests pass, but cannot substitute for empirical validation on diverse human subjects, lighting, and camera hardware."
+  },
+  "disclaimer": "Vision proxies reflect physical camera presentation and orientation angles only. They do not evaluate internal emotional states, candidate confidence, honesty, or competence."
+}

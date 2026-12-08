@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+build/
+
+# Environment
+.env
+.env.*.local
+
+# Logs & Databases
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Data & Uploads
+uploads/
+data/raw/
+data/external/*.parquet
+data/processed/*
+!data/processed/role_question_bank.jsonl
+backend/data/datasets/ankshi_hr/
+backend/data/datasets/**/.cache/
+
+# Models (exclude large checkpoints, duplicates, and experimental artifacts; keep small runtime assets)
+backend/models/
+/models/*
+!/models/fer2013.onnx
+!/models/fer2013_manifest.json
+!/models/rf_model.pkl
+!/models/rf_model_manifest.json
+!/models/feature_pipeline.pkl
+
+# OS/IDE
+.DS_Store
+.vscode/
+.idea/
+.agents/

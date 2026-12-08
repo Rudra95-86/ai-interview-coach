@@ -1,0 +1,61 @@
+{
+  "model_name": "performance_scoring_random_forest",
+  "model_version": "1.0.0",
+  "feature_schema_version": 1,
+  "feature_names": [
+    "nlp_relevance_score",
+    "nlp_clarity_score",
+    "nlp_technical_depth",
+    "nlp_answer_length_words",
+    "speech_speaking_rate_wpm",
+    "speech_pause_ratio",
+    "speech_pitch_variance",
+    "speech_energy_variance",
+    "cv_eye_contact_ratio",
+    "cv_face_visibility_ratio",
+    "cv_head_pose_variance",
+    "meta_question_difficulty",
+    "nlp_star_presence"
+  ],
+  "feature_provenance": "synthetic",
+  "target_provenance": "synthetic_heuristics",
+  "synthetic": true,
+  "is_heuristic_imitation": true,
+  "training_rows": 75,
+  "test_rows": 25,
+  "transformed_feature_count": 17,
+  "best_hyperparameters": {
+    "max_depth": null,
+    "min_samples_split": 5,
+    "n_estimators": 50
+  },
+  "evaluation_metrics": {
+    "test_mae": 1.1903,
+    "test_rmse": 1.4851,
+    "test_r2": -0.3461,
+    "baseline_comparisons": {
+      "Linear Regression": {
+        "mae": 1.1758,
+        "rmse": 1.4559,
+        "r2": -0.2938
+      },
+      "SVM (RBF)": {
+        "mae": 1.1666,
+        "rmse": 1.4644,
+        "r2": -0.3089
+      },
+      "Gradient Boosting": {
+        "mae": 1.3553,
+        "rmse": 1.6034,
+        "r2": -0.5691
+      },
+      "Random Forest (Default)": {
+        "mae": 1.1868,
+        "rmse": 1.4527,
+        "r2": -0.2881
+      }
+    }
+  },
+  "validation_status": "production_validation_blocked_pending_human_ratings",
+  "disclaimer": "Model trained on heuristic-generated targets as a heuristic imitation benchmark. Production model validation remains blocked until legitimate human ratings are obtained."
+}

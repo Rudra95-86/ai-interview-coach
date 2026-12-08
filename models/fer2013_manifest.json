@@ -1,0 +1,191 @@
+{
+  "model_name": "fer2013_emotion_cnn",
+  "model_version": "1.1.0",
+  "architecture": "EmotionCNN (3-block Conv-BN-ELU with dropout and dense classifier)",
+  "dataset_source": "FER-2013 (HuggingFace AutumnQiu/fer2013)",
+  "dataset_license": "Kaggle FER-2013 / CC0: Public Domain",
+  "class_names": [
+    "Angry",
+    "Disgust",
+    "Fear",
+    "Happy",
+    "Sad",
+    "Surprise",
+    "Neutral"
+  ],
+  "validation_status": "experimental",
+  "input": {
+    "name": "input",
+    "shape": [
+      null,
+      1,
+      48,
+      48
+    ],
+    "dtype": "float32",
+    "normalization": "div_255",
+    "pixel_range": [
+      0.0,
+      1.0
+    ]
+  },
+  "output": {
+    "name": "output",
+    "shape": [
+      null,
+      7
+    ],
+    "dtype": "float32",
+    "activation": "logits (apply softmax for probabilities)"
+  },
+  "evaluation_metrics": {
+    "overall_accuracy": 0.5896,
+    "balanced_accuracy": 0.579,
+    "macro_precision": 0.5389,
+    "macro_recall": 0.579,
+    "macro_f1": 0.5447,
+    "cross_entropy_loss": 1.0865,
+    "per_class_metrics": {
+      "Angry": {
+        "precision": 0.5224,
+        "recall": 0.499,
+        "f1": 0.5104,
+        "support": 491,
+        "predicted_count": 469
+      },
+      "Disgust": {
+        "precision": 0.3571,
+        "recall": 0.6364,
+        "f1": 0.4575,
+        "support": 55,
+        "predicted_count": 98
+      },
+      "Fear": {
+        "precision": 0.4454,
+        "recall": 0.1932,
+        "f1": 0.2695,
+        "support": 528,
+        "predicted_count": 229
+      },
+      "Happy": {
+        "precision": 0.8104,
+        "recall": 0.8168,
+        "f1": 0.8136,
+        "support": 879,
+        "predicted_count": 886
+      },
+      "Sad": {
+        "precision": 0.4316,
+        "recall": 0.5202,
+        "f1": 0.4718,
+        "support": 594,
+        "predicted_count": 716
+      },
+      "Surprise": {
+        "precision": 0.6544,
+        "recall": 0.7692,
+        "f1": 0.7072,
+        "support": 416,
+        "predicted_count": 489
+      },
+      "Neutral": {
+        "precision": 0.5513,
+        "recall": 0.6182,
+        "f1": 0.5828,
+        "support": 626,
+        "predicted_count": 702
+      }
+    },
+    "confusion_matrix": [
+      [
+        245,
+        19,
+        33,
+        23,
+        85,
+        19,
+        67
+      ],
+      [
+        6,
+        35,
+        1,
+        3,
+        5,
+        3,
+        2
+      ],
+      [
+        67,
+        17,
+        102,
+        36,
+        135,
+        100,
+        71
+      ],
+      [
+        31,
+        3,
+        15,
+        718,
+        54,
+        23,
+        35
+      ],
+      [
+        67,
+        13,
+        33,
+        42,
+        309,
+        12,
+        118
+      ],
+      [
+        10,
+        4,
+        28,
+        22,
+        10,
+        320,
+        22
+      ],
+      [
+        43,
+        7,
+        17,
+        42,
+        118,
+        12,
+        387
+      ]
+    ],
+    "class_supports": [
+      491,
+      55,
+      528,
+      879,
+      594,
+      416,
+      626
+    ],
+    "prediction_totals": [
+      469,
+      98,
+      229,
+      886,
+      716,
+      489,
+      702
+    ],
+    "majority_class_baseline": 0.2449,
+    "random_baseline": 0.1429,
+    "inference_latency_ms": 3.103,
+    "total_test_samples": 3589,
+    "training_samples": 28709,
+    "onnx_parity_diff": 1.430511474609375e-06
+  },
+  "sha256": "a8a6cea43359e7e2b91c6726eb4b94e9286054fee14328e6c590128247c79cbc",
+  "ethical_limitations": "Facial expression classification detects observable surface configurations only. It does NOT measure or infer candidate confidence, honesty, competence, personality, or internal emotional/psychological state. Models must not be used as an evaluative hiring filter."
+}

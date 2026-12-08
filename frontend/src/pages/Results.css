@@ -1,0 +1,59 @@
+/* Executive Light Results Page Styling & Print Optimizations */
+
+@media print {
+  /* Hide interactive chrome and navigation during print */
+  aside,
+  header,
+  button,
+  .print\:hidden,
+  [role="alert"] button {
+    display: none !important;
+  }
+
+  body,
+  .results-workspace,
+  main {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: #000000 !important;
+  }
+
+  /* Expand all answer cards in print mode */
+  .results-workspace {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Keep borders crisp and avoid page breaks inside answer items */
+  .rounded-xl,
+  .rounded-lg {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+}
+
+/* Subtle entrance animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.results-animate-in {
+  animation: fadeIn 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Accessible focus styling */
+.results-workspace button:focus-visible,
+.results-workspace a:focus-visible,
+.results-workspace textarea:focus-visible {
+  outline: 2px solid #3B82F6;
+  outline-offset: 2px;
+}

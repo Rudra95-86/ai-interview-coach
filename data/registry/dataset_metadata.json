@@ -1,0 +1,24 @@
+{
+  "datasets": [
+    {
+      "id": "ds_resumes_cc0",
+      "name": "Kaggle Resume Dataset",
+      "domain": "resumes",
+      "source": "https://www.kaggle.com/datasets/avishekmajhi/resume-dataset",
+      "license": "CC0: Public Domain",
+      "download_date": "2026-09-28",
+      "dataset_version": "1.0",
+      "preprocessing_steps": ["Mapped 'Category' to title", "Defaulted experience to 0", "Preserved raw text"]
+    },
+    {
+      "id": "ds_jobs_cc0",
+      "name": "Data Scientist Job Market",
+      "domain": "job-descriptions",
+      "source": "https://www.kaggle.com/datasets/sl6149/data-scientist-job-market-in-the-us",
+      "license": "CC0: Public Domain",
+      "download_date": "2026-09-28",
+      "dataset_version": "1.0",
+      "preprocessing_steps": ["Extracted Title and Description", "Dropped missing descriptions"]
+    }
+  ]
+}

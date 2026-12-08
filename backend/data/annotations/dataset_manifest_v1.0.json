@@ -1,0 +1,42 @@
+{
+  "dataset_name": "human_labelled_candidate_answer_dataset",
+  "dataset_version": "v1.0",
+  "created_at": "2026-11-23T07:42:01.692157",
+  "total_records": 1,
+  "raw_ingested_records_count": 1,
+  "duplicates_excluded_count": 0,
+  "excluded_duplicate_ids": [],
+  "sha256_checksum": "2cd05271ca296ef88deaa2c5db1c984e28d33b8e55a78a51a85eadb5b974d6d9",
+  "train_count": 1,
+  "val_count": 0,
+  "test_count": 0,
+  "is_evaluable": false,
+  "evaluation_status": "NOT_EVALUABLE",
+  "evaluation_reason": "Insufficient independent clusters (1) or empty test partition (test count = 0). Model evaluation is blocked.",
+  "clusters_count": 1,
+  "cluster_sizes": [
+    1
+  ],
+  "rubric_weights": {
+    "substance": 0.35,
+    "relevance": 0.25,
+    "supporting_detail": 0.25,
+    "clarity": 0.15
+  },
+  "leakage_audit": {
+    "candidate_leakage_train_val": 0,
+    "candidate_leakage_train_test": 0,
+    "candidate_leakage_val_test": 0,
+    "total_candidate_leakage": 0,
+    "exact_text_leakage_train_val": 0,
+    "exact_text_leakage_train_test": 0,
+    "exact_text_leakage_val_test": 0,
+    "total_exact_text_leakage": 0,
+    "near_duplicate_leakage_train_val": 0,
+    "near_duplicate_leakage_train_test": 0,
+    "near_duplicate_leakage_val_test": 0,
+    "total_near_duplicate_leakage": 0,
+    "total_text_leakage": 0,
+    "question_overlap_train_test": 0
+  }
+}
